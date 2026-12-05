@@ -12,7 +12,7 @@
 # Forward API calls to the api-service on Render (replaces the nginx /api/ proxy).
 [[redirects]]
   from = "/api/*"
-  to = "https://RENDER_API_HOST/api/:splat"
+  to = "https://e-commerce-mvp-qyo0.onrender.com/api/:splat"
   status = 200
   force = true
 
