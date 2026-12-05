@@ -13,8 +13,6 @@ const authenticateJwt = (req: Request, res: Response, next: NextFunction) => {
 
   if (!token) return res.sendStatus(401);
 
-  logger.info(token);
-
   jwt.verify(token, process.env.JWT_SECRET_KEY!, async (err, payload) => {
     if (err) {
       logger.error(`Failed to verify token: ${err.message}`);
@@ -28,6 +26,7 @@ const authenticateJwt = (req: Request, res: Response, next: NextFunction) => {
     }
 
     (req as any).user = (payload as any).user;
+    (req as any).userId = (payload as any).id;
     logger.info(`Identified user: ${(req as any).user}`);
     next();
   });

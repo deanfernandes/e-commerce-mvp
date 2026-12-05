@@ -8,6 +8,7 @@
 [build.environment]
   NODE_VERSION = "22"
   VITE_CHAT_ENABLED = "false"
+  VITE_AI_ENABLED = "false"
 
 # Forward API calls to the api-service on Render (replaces the nginx /api/ proxy).
 [[redirects]]
@@ -15,9 +16,6 @@
   to = "https://e-commerce-mvp-qyo0.onrender.com/api/:splat"
   status = 200
   force = true
-
-# AI service isn't hosted: /ai/* falls through to index.html below, so the
-# health check in CreateProduct fails and the AI button stays disabled.
 
 # Single-page app: let React Router handle all other routes.
 [[redirects]]

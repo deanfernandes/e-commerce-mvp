@@ -2,6 +2,7 @@ import express from "express";
 import * as usersController from "../controllers/users-controller";
 import favoritesRouter from "./favorites-routes";
 import authorizeRole from "../middleware/authorizeRole";
+import authorizeSelf from "../middleware/authorizeSelf";
 
 const router = express.Router();
 
@@ -162,6 +163,7 @@ router.delete("/:id", authorizeRole("admin"), usersController.deleteUser);
 router.use(
   "/:userId/favorites",
   authorizeRole("admin", "user"),
+  authorizeSelf,
   favoritesRouter
 );
 

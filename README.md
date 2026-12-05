@@ -9,6 +9,16 @@
 Full stack web app, microservices backend
 WIP
 
+## Live demo (free tier):
+https://dean-ecommerce-mvp.netlify.app/
+
+Frontend on Netlify, API service on Render, Postgres on Neon.
+
+**Why it's cut down:** the full app is a microservices setup (API, chat, AI, mail, plus Kafka, Redis and MongoDB). Hosting all of it for free would need about 6 separate services, and the free plans are too limited (e.g. Render's free tier blocks email ports). So only the frontend and API service are live:
+- Chat, AI product descriptions and confirmation emails are turned off. See the demo video for those.
+- New accounts are verified automatically, because no confirmation email is sent.
+- The first request after ~15 min idle can take up to a minute while the server wakes up.
+
 ## Live AWS: 
 <s>https://16.171.183.61/</s> (Run out of credits)
 

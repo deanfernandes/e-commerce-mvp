@@ -7,6 +7,10 @@ interface FormData {
   price: string;
 }
 
+// The AI service is optional. Set VITE_AI_ENABLED=false for hosting without it
+// (e.g. the Netlify demo, see netlify.toml) to skip the health-check polling.
+const aiServiceEnabled = import.meta.env.VITE_AI_ENABLED !== "false";
+
 export default function CreateProduct() {
   const [formData, setFormData] = useState<FormData>({
     title: "",
@@ -20,6 +24,8 @@ export default function CreateProduct() {
   const { token } = useAuthContext();
 
   useEffect(() => {
+    if (!aiServiceEnabled) return;
+
     const healthCheck = async () => {
       try {
         const res = await fetch("/ai/health/");
@@ -54,8 +60,6 @@ export default function CreateProduct() {
         },
         body: JSON.stringify({ title: formData.title }),
       });
-
-      console.log("test");
 
       const data = await res.json();
       console.log(data);
