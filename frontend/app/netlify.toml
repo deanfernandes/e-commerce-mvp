@@ -1,0 +1,26 @@
+# Netlify config for the hosted demo. In Netlify set Base directory = frontend/app.
+# Only the frontend + api-service are hosted, so chat (WebSocket) and AI are off.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  VITE_CHAT_ENABLED = "false"
+
+# Forward API calls to the api-service on Render (replaces the nginx /api/ proxy).
+[[redirects]]
+  from = "/api/*"
+  to = "https://RENDER_API_HOST/api/:splat"
+  status = 200
+  force = true
+
+# AI service isn't hosted: /ai/* falls through to index.html below, so the
+# health check in CreateProduct fails and the AI button stays disabled.
+
+# Single-page app: let React Router handle all other routes.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

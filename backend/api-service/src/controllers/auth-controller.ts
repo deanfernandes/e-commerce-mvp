@@ -16,6 +16,9 @@ type JwtPayload = {
   email: string;
 };
 
+// Never send the password hash back to the client.
+const toPublicUser = ({ password, ...publicUser }: User) => publicUser;
+
 export const register = async (req: Request, res: Response) => {
   try {
     const user = req.body as User;
@@ -36,6 +39,15 @@ export const register = async (req: Request, res: Response) => {
 
     const createdUser = await createUser(user);
 
+    // Demo hosting has no Kafka/mail service, so no confirmation email can be
+    // sent: verify the account straight away instead.
+    if (process.env.DEMO_MODE === "true") {
+      createdUser.email_verified = true;
+      await updateUser(createdUser);
+      logger.info(`DEMO_MODE: auto-verified ${createdUser.email}`);
+      return res.status(201).json(toPublicUser(createdUser));
+    }
+
     const payload: JwtPayload = { email: user.email };
     const token = jwt.sign(payload, process.env.JWT_SECRET_KEY!, {
       expiresIn: process.env.JWT_EXPIRES! as StringValue,
@@ -47,7 +59,7 @@ export const register = async (req: Request, res: Response) => {
       ],
     });
 
-    return res.status(201).json(createdUser);
+    return res.status(201).json(toPublicUser(createdUser));
   } catch (err) {
     logger.error("Failed register user", err);
     return res.status(500).json({ error: "Internal server error" });

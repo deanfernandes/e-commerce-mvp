@@ -55,6 +55,7 @@ services:
       JWT_SECRET_KEY: ${JWT_SECRET_KEY}
       JWT_EXPIRES: ${JWT_EXPIRES}
       KAFKA_BROKER: ${KAFKA_BROKER}
+      REDIS_URL: redis://redis-db
       REVERSE_PROXY_ORIGIN: ${REVERSE_PROXY_ORIGIN}
       NODE_ENV: ${NODE_ENV}
     depends_on:

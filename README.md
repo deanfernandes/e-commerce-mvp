@@ -13,4 +13,6 @@ WIP
 <s>https://16.171.183.61/</s> (Run out of credits)
 
 ## Demo:
-https://youtu.be/AoeY3K6FTjY
+https://youtu.be/Y7flkIwgn2c
+
+<s>https://youtu.be/AoeY3K6FTjY</s> (channel deleted)
